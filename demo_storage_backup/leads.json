@@ -1,0 +1,41 @@
+{
+  "metadata": {
+    "created_at": "2025-09-02T23:11:42.018921",
+    "total_leads": 2,
+    "format_version": "1.0"
+  },
+  "leads": [
+    {
+      "lead_id": "599fda644eac6216",
+      "first_name": "Backup",
+      "last_name": "Test1",
+      "email": "backup1@test.com",
+      "zip_code": null,
+      "company": null,
+      "job_title": null,
+      "enrichment_status": "pending",
+      "confidence_score": 0.0,
+      "contacts": {},
+      "evidence": [],
+      "metadata": {},
+      "created_at": "2025-09-02T23:11:42.018115",
+      "updated_at": "2025-09-02T23:11:42.018122"
+    },
+    {
+      "lead_id": "601e0fcc862c8f52",
+      "first_name": "Backup",
+      "last_name": "Test2",
+      "email": "backup2@test.com",
+      "zip_code": null,
+      "company": null,
+      "job_title": null,
+      "enrichment_status": "pending",
+      "confidence_score": 0.0,
+      "contacts": {},
+      "evidence": [],
+      "metadata": {},
+      "created_at": "2025-09-02T23:11:42.018645",
+      "updated_at": "2025-09-02T23:11:42.018647"
+    }
+  ]
+}

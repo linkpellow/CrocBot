@@ -1,0 +1,115 @@
+{
+  "metadata": {
+    "created_at": "2025-09-02T23:23:44.071965",
+    "total_leads": 4,
+    "format_version": "1.0"
+  },
+  "leads": [
+    {
+      "lead_id": "9234ed5f2545c5c9",
+      "first_name": "John",
+      "last_name": "Doe",
+      "email": "john.doe@example.com",
+      "zip_code": "12345",
+      "company": "Tech Corp",
+      "job_title": "Software Engineer",
+      "enrichment_status": "pending",
+      "confidence_score": 0.0,
+      "contacts": {},
+      "evidence": [],
+      "metadata": {},
+      "created_at": "2025-09-02T23:11:42.012049",
+      "updated_at": "2025-09-02T23:11:42.012202"
+    },
+    {
+      "lead_id": "c9a941a977c4dcf4",
+      "first_name": "Jane",
+      "last_name": "Smith",
+      "email": "jane.smith@example.com",
+      "zip_code": "67890",
+      "company": "Data Inc",
+      "job_title": "Data Scientist",
+      "enrichment_status": "pending",
+      "confidence_score": 0.0,
+      "contacts": {},
+      "evidence": [],
+      "metadata": {},
+      "created_at": "2025-09-02T23:11:42.012588",
+      "updated_at": "2025-09-02T23:11:42.012589"
+    },
+    {
+      "lead_id": "a504e061d6cd5084",
+      "first_name": "Bob",
+      "last_name": "Johnson",
+      "email": "bob.johnson@example.com",
+      "zip_code": "11111",
+      "company": "Startup LLC",
+      "job_title": "Product Manager",
+      "enrichment_status": "pending",
+      "confidence_score": 0.0,
+      "contacts": {},
+      "evidence": [],
+      "metadata": {},
+      "created_at": "2025-09-02T23:11:42.012797",
+      "updated_at": "2025-09-02T23:11:42.012798"
+    },
+    {
+      "lead_id": "john_doe_enriched",
+      "first_name": "John",
+      "last_name": "Doe",
+      "email": "john.doe@example.com",
+      "zip_code": "12345",
+      "company": "Tech Corp",
+      "job_title": "Software Engineer",
+      "enrichment_status": "completed",
+      "confidence_score": 0.9,
+      "contacts": {
+        "email": [
+          {
+            "value": "john.doe@example.com",
+            "normalized_value": "john.doe@example.com",
+            "validation_status": "valid",
+            "confidence_score": "0.95",
+            "source_evidence_id": null,
+            "metadata": {},
+            "mx_status": "valid",
+            "smtp_status": "valid",
+            "disposable_flag": false
+          }
+        ],
+        "phone": [
+          {
+            "value": "+1-555-123-4567",
+            "normalized_value": "+15551234567",
+            "validation_status": "valid",
+            "confidence_score": "0.88",
+            "source_evidence_id": null,
+            "metadata": {},
+            "e164": "+15551234567",
+            "line_type": "mobile",
+            "carrier": "Verizon",
+            "dnc_flag": false
+          }
+        ]
+      },
+      "evidence": [
+        {
+          "source": "linkedin_scraper",
+          "url": "https://linkedin.com/in/johndoe",
+          "captured_at": "2025-09-02 23:23:44.071784",
+          "parsed_fields": {
+            "company": "Tech Corp",
+            "job_title": "Software Engineer",
+            "location": "San Francisco, CA"
+          },
+          "raw_snippet_hash": "abc123",
+          "confidence_score": "0.92",
+          "metadata": {}
+        }
+      ],
+      "metadata": {},
+      "created_at": "2025-09-02T23:11:42.013833",
+      "updated_at": "2025-09-02T23:23:44.071954"
+    }
+  ]
+}

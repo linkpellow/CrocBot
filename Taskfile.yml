@@ -1,0 +1,135 @@
+version: '3'
+
+tasks:
+  up:
+    desc: Start all development services
+    cmds:
+      - docker-compose -f docker-compose.dev.yml up -d
+
+  down:
+    desc: Stop all development services
+    cmds:
+      - docker-compose -f docker-compose.dev.yml down
+
+  restart:
+    desc: Restart all development services
+    deps: [down, up]
+
+  logs:
+    desc: Show logs for all services
+    cmds:
+      - docker-compose -f docker-compose.dev.yml logs -f
+
+  logs-api:
+    desc: Show API service logs
+    cmds:
+      - docker-compose -f docker-compose.dev.yml logs -f api
+
+  logs-worker:
+    desc: Show worker service logs
+    cmds:
+      - docker-compose -f docker-compose.dev.yml logs -f worker
+
+  logs-db:
+    desc: Show database logs
+    cmds:
+      - docker-compose -f docker-compose.dev.yml logs -f postgres
+
+  api:
+    desc: Start only the API service
+    cmds:
+      - docker-compose -f docker-compose.dev.yml up -d postgres redis opensearch
+      - docker-compose -f docker-compose.dev.yml up -d api
+
+  worker:
+    desc: Start only the worker service
+    cmds:
+      - docker-compose -f docker-compose.dev.yml up -d postgres redis
+      - docker-compose -f docker-compose.dev.yml up -d worker
+
+  shell-api:
+    desc: Open shell in API container
+    cmds:
+      - docker-compose -f docker-compose.dev.yml exec api /bin/bash
+
+  shell-worker:
+    desc: Open shell in worker container
+    cmds:
+      - docker-compose -f docker-compose.dev.yml exec worker /bin/bash
+
+  shell-db:
+    desc: Open shell in database container
+    cmds:
+      - docker-compose -f docker-compose.dev.yml exec postgres psql -U crokbot -d crokbot_dev
+
+  db-reset:
+    desc: Reset database - WARNING This will delete all data
+    cmds:
+      - docker-compose -f docker-compose.dev.yml down
+      - docker volume rm crokbot_scraper_postgres_data
+      - docker-compose -f docker-compose.dev.yml up -d
+
+  test:
+    desc: Run all tests
+    cmds:
+      - docker-compose -f docker-compose.dev.yml exec api python -m pytest tests/ -v
+
+  test-unit:
+    desc: Run unit tests only
+    cmds:
+      - docker-compose -f docker-compose.dev.yml exec api python -m pytest tests/unit/ -v
+
+  test-integration:
+    desc: Run integration tests only
+    cmds:
+      - docker-compose -f docker-compose.dev.yml exec api python -m pytest tests/integration/ -v
+
+  test-e2e:
+    desc: Run end-to-end tests only
+    cmds:
+      - docker-compose -f docker-compose.dev.yml exec api python -m pytest tests/e2e/ -v
+
+  fmt:
+    desc: Format code with black and isort
+    cmds:
+      - docker-compose -f docker-compose.dev.yml exec api black apps/ packages/ tests/
+      - docker-compose -f docker-compose.dev.yml exec api isort apps/ packages/ tests/
+
+  lint:
+    desc: Lint code with flake8 and mypy
+    cmds:
+      - docker-compose -f docker-compose.dev.yml exec api flake8 apps/ packages/ tests/
+      - docker-compose -f docker-compose.dev.yml exec api mypy apps/ packages/
+
+  build:
+    desc: Build all Docker images
+    cmds:
+      - docker-compose -f docker-compose.dev.yml build
+
+  rebuild:
+    desc: Rebuild all Docker images (no cache)
+    cmds:
+      - docker-compose -f docker-compose.dev.yml build --no-cache
+
+  clean:
+    desc: Clean up Docker resources
+    cmds:
+      - docker-compose -f docker-compose.dev.yml down -v
+      - docker system prune -f
+
+  status:
+    desc: Check health status of all services
+    cmds:
+      - curl -f http://localhost:8000/health
+      - curl -f http://localhost:9200/_cluster/health
+      - curl -f http://localhost:5555/
+
+  metrics:
+    desc: Show Prometheus metrics
+    cmds:
+      - curl http://localhost:8000/metrics
+
+  help:
+    desc: Show available tasks
+    cmds:
+      - task --list

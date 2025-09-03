@@ -1,0 +1,25 @@
+{
+  "metadata": {
+    "created_at": "2025-09-02T23:24:23.322772",
+    "total_leads": 1,
+    "format_version": "1.0"
+  },
+  "leads": [
+    {
+      "lead_id": "692ba5831272659b",
+      "first_name": "Format",
+      "last_name": "Test",
+      "email": "format.test@json.com",
+      "zip_code": null,
+      "company": null,
+      "job_title": null,
+      "enrichment_status": "pending",
+      "confidence_score": 0.0,
+      "contacts": {},
+      "evidence": [],
+      "metadata": {},
+      "created_at": "2025-09-02T23:24:23.322717",
+      "updated_at": "2025-09-02T23:24:23.322718"
+    }
+  ]
+}

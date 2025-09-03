@@ -1,0 +1,25 @@
+{
+  "metadata": {
+    "created_at": "2025-09-02T23:11:42.015264",
+    "total_leads": 1,
+    "format_version": "1.0"
+  },
+  "leads": [
+    {
+      "lead_id": "02fc5d6e8fb2dbc0",
+      "first_name": "Test",
+      "last_name": "User",
+      "email": "test@example.com",
+      "zip_code": null,
+      "company": "Test Company",
+      "job_title": null,
+      "enrichment_status": "pending",
+      "confidence_score": 0.0,
+      "contacts": {},
+      "evidence": [],
+      "metadata": {},
+      "created_at": "2025-09-02T23:11:42.015161",
+      "updated_at": "2025-09-02T23:11:42.015162"
+    }
+  ]
+}
